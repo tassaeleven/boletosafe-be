@@ -36,7 +36,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String uri = request.getRequestURI();
         boolean rotaSemJwt = uri.startsWith("/oauth2") || uri.startsWith("/login")
-                || uri.contains("/sincronizar") || uri.startsWith("/actuator");
+                || uri.contains("/sincronizar") || uri.contains("/google/status")
+                || uri.startsWith("/actuator");
 
         if (rotaSemJwt) {
             filterChain.doFilter(request, response);
