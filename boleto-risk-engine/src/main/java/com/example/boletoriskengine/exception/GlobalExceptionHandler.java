@@ -19,6 +19,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(new ErroResponse(mensagem));
     }
 
+    @ExceptionHandler(AlertaNaoEncontradoException.class)
+    public ResponseEntity<ErroResponse> tratarAlertaNaoEncontrado(AlertaNaoEncontradoException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErroResponse(ex.getMessage()));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErroResponse> tratarErroGenerico(Exception ex) {
         return ResponseEntity.internalServerError()
