@@ -48,6 +48,16 @@ public class EmailScannerController {
         return orchestrationService.listar(usuarioId);
     }
 
+    /** Diz se ESTA sessão (cookie) já está conectada ao Google para o usuário informado. */
+    @GetMapping("/google/status")
+    public java.util.Map<String, Boolean> statusGoogle(@RequestParam Long usuarioId,
+            jakarta.servlet.http.HttpSession session) {
+        Object dono = session.getAttribute(com.example.emailscannerservice.config.SecurityConfig.GOOGLE_USUARIO_ID);
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        boolean conectado = dono != null && dono.equals(usuarioId) && auth instanceof OAuth2AuthenticationToken;
+        return java.util.Map.of("conectado", conectado);
+    }
+
     @PostMapping("/boletos/{id}/desbloquear")
     public BoletoEncontradoResponse desbloquear(@PathVariable Long id,
             @Valid @RequestBody DesbloquearBoletoRequest request) {
